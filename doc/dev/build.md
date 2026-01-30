@@ -108,3 +108,28 @@ After configuring you should be able to run make to build all targets.
 [google_test]:https://github.com/google/googletest
 [libei]:https://gitlab.freedesktop.org/libinput/libei
 [libportal]:https://github.com/flatpak/libportal
+
+## Windows Build and Package Commands
+
+### Prerequisites
+- Qt 6.7.0+ (MSVC 2019 64-bit) installed via Qt Online Installer
+- vcpkg installed and bootstrapped
+- Visual Studio 2022 with C++ development tools
+
+### Build Command
+```powershell
+cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=C:/path/to/vcpkg/scripts/buildsystems/vcpkg.cmake -DQt6_DIR=C:/Qt/<version>/msvc2019_64/lib/cmake/Qt6 -DQt6GuiTools_DIR=C:/Qt/<version>/msvc2019_64/lib/cmake/Qt6GuiTools -DDEPLOYQT=C:/Qt/<version>/msvc2019_64/bin/windeployqt.exe
+cmake --build build
+```
+
+### Package Command
+```powershell
+cmake --build build --target package
+```
+
+### Notes
+- Replace `<version>` with your Qt version (e.g., `6.7.3`)
+- Replace `/path/to/vcpkg` with your vcpkg installation path (e.g., `C:/Bin/vcpkg`)
+- Generated packages will be in `build/` directory:
+  - Portable 7z archive: `deskflow-<version>-win-x64-portable.7z`
+  - MSI installer (if WiX is installed): `deskflow-<version>-win-x64.msi`
